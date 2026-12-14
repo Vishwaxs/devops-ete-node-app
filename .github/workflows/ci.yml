@@ -1,5 +1,7 @@
 name: Node build
-on: push
+on:
+  push:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
