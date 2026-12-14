@@ -34,6 +34,10 @@ const server = http.createServer(async (req, res) => {
     if (req.method !== "GET") {
       return send(res, 405, "text/plain; charset=utf-8", "Method not allowed");
     }
+    if (path === "/health") {
+      await db.command({ ping: 1 });
+      return send(res, 200, "application/json", JSON.stringify({ status: "healthy", database: "connected" }));
+    }
     if (path === "/api/visits") {
       const record = await counters.findOne({ _id: "visits" });
       return send(res, 200, "application/json", JSON.stringify({ visits: record?.value ?? 0 }));
